@@ -682,11 +682,17 @@ ul {
   line-height: 1.8;
 }
 
-/* 产品卡里的外链按钮（如 L2 组装教程） */
+/* 产品卡里的外链按钮（如 L2 组装教程 / 使用教程 / 购买链接） */
+.product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
 .product-link {
   display: inline-flex;
   align-items: center;
-  margin-top: 20px;
   padding: 9px 18px;
   border: 1px solid var(--line);
   color: var(--accent);
