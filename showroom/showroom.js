@@ -1,6 +1,6 @@
 /* ============================================================
    远山 Lite · 3D 展厅
-   - 读取开源仓库里的 robot.urdf 与 7 个 STL 网格，不依赖构建工具
+   - 读取开源仓库里的 robot.urdf + lite.glb（7 个 link 网格的 Draco 压缩版），不依赖构建工具
    - 默认全部关节 0° 初始姿态
    - 滑杆、键盘、末端小球三种方式驱动同一套 URDF 关节
    - 末端小球拖动使用 CCD 逆运动学，让机械臂末端跟随小球
@@ -8,7 +8,8 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const DEG = Math.PI / 180;
@@ -127,7 +128,7 @@ function showFallback(message) {
   }
 }
 
-/* ---------------- 读取 URDF + STL ---------------- */
+/* ---------------- 读取 URDF + 压缩 GLB ---------------- */
 
 async function loadLiteRobot(onProgress) {
   const urdfUrl = new URL('robot.urdf', MODEL_BASE);
@@ -146,55 +147,52 @@ async function loadLiteRobot(onProgress) {
     clearcoat: 0.55,
     clearcoatRoughness: 0.4,
     envMapIntensity: 1.25,
+    /* GLB 只存了顶点位置（没有法线），由着色器按面计算平面法线 */
+    flatShading: true,
   });
 
   const linkEls = directChildren(robotEl, 'link');
   const jointEls = directChildren(robotEl, 'joint');
 
-  /* 1. 每个 link 一个 Group，收集 visual 里的 STL */
+  /* 1. 每个 link 一个 Group；网格来自同一目录下的 lite.glb
+        （由 7 个 link 的 STL 合并、焊接顶点并做 Draco 压缩，约 140 KB） */
   const linkGroups = new Map();
-  const meshJobs = [];
   for (const linkEl of linkEls) {
     const name = linkEl.getAttribute('name');
     const group = new THREE.Group();
     group.name = name;
     linkGroups.set(name, group);
-
-    for (const visual of directChildren(linkEl, 'visual')) {
-      const geometryEl = directChildren(visual, 'geometry')[0];
-      const meshEl = geometryEl ? directChildren(geometryEl, 'mesh')[0] : null;
-      const filename = meshEl ? meshEl.getAttribute('filename') : null;
-      if (!filename) continue;
-
-      const originEl = directChildren(visual, 'origin')[0];
-      meshJobs.push({
-        group,
-        filename,
-        xyz: parseVec(originEl && originEl.getAttribute('xyz')),
-        rpy: parseVec(originEl && originEl.getAttribute('rpy')),
-        scale: parseVec(meshEl.getAttribute('scale'), [1, 1, 1]),
-      });
-    }
   }
 
-  const stlLoader = new STLLoader();
-  let done = 0;
-  await Promise.all(meshJobs.map(async (job) => {
-    const geometry = await stlLoader.loadAsync(new URL(job.filename, MODEL_BASE).href);
-    geometry.computeVertexNormals();
+  const dracoLoader = new DRACOLoader();
+  dracoLoader.setDecoderPath(new URL('./vendor/draco/', import.meta.url).href);
+  const gltfLoader = new GLTFLoader();
+  gltfLoader.setDRACOLoader(dracoLoader);
 
-    const mesh = new THREE.Mesh(geometry, bodyMaterial);
-    mesh.name = job.filename;
-    mesh.position.set(job.xyz[0], job.xyz[1], job.xyz[2]);
-    mesh.quaternion.copy(rpyToQuat(job.rpy));
-    mesh.scale.set(job.scale[0], job.scale[1], job.scale[2]);
+  onProgress(0, 1);
+  const gltf = await gltfLoader.loadAsync(new URL('lite.glb', MODEL_BASE).href);
+
+  /* GLB 里的 7 个网格按 URDF 的 link 名命名，取出后挂到对应的 link Group 上，
+     后续的关节树与正逆运动学仍然完全由 robot.urdf 驱动 */
+  const loadedMeshes = new Map();
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    let p = o;
+    while (p && !linkGroups.has(p.name)) p = p.parent;
+    if (p && !loadedMeshes.has(p.name)) loadedMeshes.set(p.name, o);
+  });
+
+  for (const [name, group] of linkGroups) {
+    const srcMesh = loadedMeshes.get(name);
+    if (!srcMesh) throw new Error(`lite.glb 缺少 ${name} 的网格`);
+    const mesh = new THREE.Mesh(srcMesh.geometry, bodyMaterial);
+    mesh.name = name;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    job.group.add(mesh);
-
-    done += 1;
-    onProgress(done, meshJobs.length);
-  }));
+    group.add(mesh);
+  }
+  dracoLoader.dispose();
+  onProgress(1, 1);
 
   /* 2. 按 URDF 的 parent → child 拼关节树，解析关节限位与转轴 */
   const jointList = [];
@@ -998,7 +996,9 @@ async function boot() {
 
   els.loadingText.textContent = '正在读取 URDF…';
   const result = await loadLiteRobot((done, total) => {
-    els.loadingText.textContent = `正在加载 Lite 模型… ${done} / ${total}`;
+    els.loadingText.textContent = done >= total
+      ? '模型解码完成，正在布置展厅…'
+      : '正在加载 Lite 模型…';
   });
 
   robot = result.robot;
