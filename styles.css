@@ -675,13 +675,162 @@ a.proj-menu-row:hover .proj-menu-name {
   line-height: 1.8;
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero video ---------- */
 
-.hero {
+.hero-video {
   position: relative;
   isolation: isolate;
-  overflow: clip;
-  padding: clamp(40px, 5vw, 60px) 0 clamp(72px, 8vw, 104px);
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(480px, 74vh, 760px);
+  overflow: hidden;
+  background: #08121f;
+  color: #fff;
+}
+
+.hero-video-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 30%;
+}
+
+.hero-video-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(5, 15, 28, .84) 0%, rgba(5, 15, 28, .52) 42%, rgba(5, 15, 28, .14) 72%, rgba(5, 15, 28, .06) 100%),
+    linear-gradient(180deg, rgba(5, 15, 28, .18) 0%, transparent 32%, rgba(5, 15, 28, .38) 100%);
+}
+
+.hero-video-inner {
+  position: relative;
+  z-index: 1;
+  padding: clamp(64px, 9vw, 108px) 0 clamp(46px, 5vw, 68px);
+}
+
+.hero-video-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, .84);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .18em;
+}
+
+.hero-video-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--grad);
+}
+
+.hero-video-title {
+  max-width: 660px;
+  margin-top: 18px;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 520;
+  line-height: 1.28;
+  letter-spacing: .02em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .25);
+}
+
+.hero-video-sub {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, .84);
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.8;
+  letter-spacing: .08em;
+}
+
+.hero-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.hero-video-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid #fff;
+  background: #fff;
+  color: #0e1a29;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  transition: background .22s ease, border-color .22s ease, color .22s ease;
+}
+
+.hero-video-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.hero-video-btn--ghost {
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+}
+
+.hero-video-btn--ghost:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+}
+
+/* ---------- 首页产品区 ---------- */
+
+.home-products {
+  padding: clamp(46px, 6vw, 76px) 0 clamp(28px, 4vw, 44px);
+}
+
+.home-products-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1160px;
+  margin: 0 auto clamp(24px, 3.4vw, 38px);
+}
+
+.home-products-head h2 {
+  margin-top: 10px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 520;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+}
+
+.home-products-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: .1em;
+  transition: color .22s ease, border-color .22s ease;
+}
+
+.home-products-link:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
 }
 
 /* ---------- hero products ---------- */
@@ -1624,8 +1773,27 @@ a.cd-value:hover {
     font-size: 25px;
   }
 
-  .hero {
-    padding: 36px 0 64px;
+  .hero-video {
+    min-height: clamp(460px, 72svh, 620px);
+  }
+
+  .hero-video-media {
+    object-position: 68% 38%;
+  }
+
+  .hero-video-shade {
+    background: linear-gradient(180deg, rgba(5, 15, 28, .24) 0%, rgba(5, 15, 28, .42) 38%, rgba(5, 15, 28, .88) 100%);
+  }
+
+  .hero-video-inner {
+    padding: 48px 0 38px;
+  }
+
+  .home-products-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 26px;
   }
 
   .hero-products {
@@ -1708,6 +1876,29 @@ a.cd-value:hover {
 }
 
 @media (max-width: 760px) {
+  .hero-video-title {
+    font-size: clamp(1.85rem, 8.4vw, 2.45rem);
+  }
+
+  .hero-video-sub {
+    font-size: 13px;
+  }
+
+  .hero-video-actions {
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .hero-video-btn {
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 12.5px;
+  }
+
+  .home-products {
+    padding-top: 38px;
+  }
+
   .hero-products {
     grid-template-columns: 1fr;
     gap: 36px;
