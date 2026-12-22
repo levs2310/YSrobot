@@ -681,12 +681,16 @@ a.proj-menu-row:hover .proj-menu-name {
   background: var(--paper);
 }
 
-/* 与原视频一致的 4:3 画幅，完整展示不裁切 */
-.hero-video-stage {
+/* 两个视频并排铺满页面宽，统一按 4:3 展示，不裁切不变形 */
+.hero-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+.hero-video-panel {
   position: relative;
   isolation: isolate;
-  width: min(100%, 1180px, calc(82vh * 4 / 3));
-  margin: 0 auto;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #08121f;
@@ -699,7 +703,7 @@ a.proj-menu-row:hover .proj-menu-name {
   z-index: -2;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .hero-video-shade {
@@ -1875,6 +1879,10 @@ a.cd-value:hover {
 }
 
 @media (max-width: 760px) {
+  .hero-video-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero-video-inner {
     padding-top: 16px;
     padding-bottom: 18px;
