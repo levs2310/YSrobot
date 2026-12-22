@@ -1,5 +1,5 @@
 /* ============================================================
-   远山 Lite · 3D 展厅
+   Lite · 3D 展厅
    - 读取开源仓库里的 robot.urdf + lite.glb（7 个 link 网格的 Draco 压缩版），不依赖构建工具
    - 默认全部关节 0° 初始姿态
    - 滑杆、键盘、末端小球三种方式驱动同一套 URDF 关节
@@ -837,7 +837,7 @@ function createRenderer() {
   const canvas = r.domElement;
   canvas.className = 'stage-canvas';
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', '远山 Lite 六轴机械臂 3D 模型，可拖动旋转、滚轮缩放，拖动末端小球控制机械臂');
+  canvas.setAttribute('aria-label', 'Lite 六轴机械臂 3D 模型，可拖动旋转、滚轮缩放，拖动末端小球控制机械臂');
   stageEl.prepend(canvas);
   return r;
 }
@@ -984,7 +984,7 @@ async function boot() {
     renderer = createRenderer();
   } catch (err) {
     console.warn('[showroom] WebGL 不可用', err);
-    showFallback('当前浏览器没能启用 WebGL，先看看远山 Lite 的产品图吧。');
+    showFallback('当前浏览器没能启用 WebGL，先看看 Lite 的产品图吧。');
     return;
   }
 

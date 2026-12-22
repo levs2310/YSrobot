@@ -1,5 +1,5 @@
 /* ============================================================
-   远山 Lite · 3D 展厅（独立页面，依赖 ../styles.css 的设计变量）
+   Lite · 3D 展厅（独立页面，依赖 ../styles.css 的设计变量）
    ============================================================ */
 
 .showroom {
@@ -19,31 +19,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
   gap: clamp(20px, 4vw, 64px);
-  align-items: end;
+  align-items: start;
   margin-bottom: clamp(24px, 2.8vw, 38px);
-}
-
-.showroom-title {
-  margin-top: 16px;
-  font-family: var(--serif);
-  font-size: clamp(34px, 3.7vw, 52px);
-  font-weight: 520;
-  line-height: 1.16;
-  letter-spacing: -.012em;
-}
-
-.showroom-title span {
-  color: var(--accent);
-}
-
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .showroom-title span {
-    background: var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
 }
 
 .showroom-lead {
@@ -608,10 +585,6 @@
 
   .hint-touch {
     display: inline;
-  }
-
-  .showroom-title {
-    margin-top: 12px;
   }
 
   .stage {

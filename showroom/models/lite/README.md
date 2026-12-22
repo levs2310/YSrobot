@@ -1,4 +1,4 @@
-# 远山 Lite 展厅模型
+# Lite 展厅模型
 
 - `robot.urdf`：关节树、转轴与限位，来自开源仓库 `levs2310/YS-Lite-arm` 的
   `arm-host/网页仿真/playground/public/URDF/robot.urdf`，原样保留。
