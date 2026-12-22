@@ -678,7 +678,7 @@ a.proj-menu-row:hover .proj-menu-name {
 /* ---------- hero video ---------- */
 
 .hero-video {
-  background: #08121f;
+  background: var(--paper);
 }
 
 /* 与原视频一致的 4:3 画幅，完整展示不裁切 */
