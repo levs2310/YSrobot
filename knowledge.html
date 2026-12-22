@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>知识库 | 远山学习笔记</title>
-  <meta name="description" content="远山六轴机械臂知识库：机械臂、运动学、嵌入式与前端三维的学习笔记。">
+  <meta name="description" content="远山知识库：机械臂运控、ACT 真机落地、仿真与工具链的学习记录。">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223c">
-  <link rel="stylesheet" href="pages.css?v=20261223c">
+  <link rel="stylesheet" href="styles.css?v=20261223d">
+  <link rel="stylesheet" href="pages.css?v=20261223d">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="knowledge" id="top">
@@ -22,11 +22,11 @@
     <nav class="desktop-nav" aria-label="主导航">
       <a class="nav-link" href="index.html" data-section="top">首页</a>
       <a class="nav-link" href="products.html" data-section="products">产品</a>
-      <a class="nav-link" href="progress.html" data-section="progress">开发</a>
+      <a class="nav-link" href="progress.html" data-section="progress">项目</a>
       <div class="nav-item is-current" data-dropdown>
         <button class="nav-link nav-dropdown-toggle is-active" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navOpenMenu" data-section="opensource">开源<span class="nav-caret" aria-hidden="true"></span></button>
         <div class="nav-dropdown" id="navOpenMenu">
-          <a class="nav-dropdown-link" href="showroom/?v=20261223c"><span>项目</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
+          <a class="nav-dropdown-link" href="showroom/?v=20261223d"><span>展示</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
           <a class="nav-dropdown-link is-current" href="knowledge.html" aria-current="page"><span>知识库</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -44,11 +44,11 @@
   <nav class="mobile-nav" aria-label="移动端导航">
     <a href="index.html"><span>首页</span><span aria-hidden="true">↗</span></a>
     <a href="products.html"><span>产品</span><span aria-hidden="true">↗</span></a>
-    <a href="progress.html"><span>开发</span><span aria-hidden="true">↗</span></a>
+    <a href="progress.html"><span>项目</span><span aria-hidden="true">↗</span></a>
     <div class="mobile-group" data-mobile-group>
       <button class="mobile-group-toggle is-active" type="button" aria-expanded="false" aria-controls="mobileOpenMenu" data-section="opensource"><span>开源</span><span class="mobile-group-plus" aria-hidden="true">+</span></button>
       <div class="mobile-subnav" id="mobileOpenMenu" hidden>
-        <a href="showroom/?v=20261223c"><span>项目 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
+        <a href="showroom/?v=20261223d"><span>展示 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
         <a href="knowledge.html"><span>知识库</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -62,42 +62,40 @@
 
 <main id="main" class="subpage-main ys-page">
 
-  <section class="ys-head">
+  <section class="page-head">
     <div class="wrap">
-      <p class="ys-crumbs"><a href="index.html">首页</a><span aria-hidden="true">/</span><a href="showroom/?v=20261223c">开源</a><span aria-hidden="true">/</span><span>知识库</span></p>
-      <p class="ys-kicker">OPEN KNOWLEDGE BASE · 开源知识库</p>
-      <h1 class="ys-h1"><span class="h1-en">Learning Notes · Mechanics · Kinematics · Embedded</span>知识库</h1>
-      <p class="ys-sub">机械臂、运动学、嵌入式与前端三维的学习笔记，按分类整理展示。</p>
+      <p class="eyebrow">学习笔记</p>
+      <h1 class="page-title">知识库</h1>
+      <p class="page-lead">机械臂运控、真机落地与仿真工具链的学习记录。</p>
     </div>
   </section>
 
-  <section class="kb-sec" aria-labelledby="kb-title">
+  <section class="ys-section" aria-labelledby="kb-list-title">
     <div class="wrap">
-      <h2 class="sr-only" id="kb-title">知识库分类</h2>
+      <h2 class="sr-only" id="kb-list-title">知识库内容</h2>
 
-      <!-- 纯展示搜索框：后续需要筛选功能时再加脚本 -->
-      <input class="kb-search" type="search" placeholder="搜索知识库（例如：URDF、正运动学、逆运动学…）" aria-label="搜索知识库" autocomplete="off">
-
-      <div class="kb-cards">
+      <div class="kb-grid">
         <article class="kb-card">
-          <p class="kb-card-label">CATEGORY 01 · 分类占位</p>
-          <h3 class="kb-card-title">分类名称占位</h3>
-          <p class="kb-card-desc">简介占位：简要说明这个分类收录的笔记内容，后续替换为实际描述。</p>
-          <span class="kb-card-more">0 篇笔记 · 查看笔记 →</span>
+          <h3 class="kb-card-title">机械臂运控知识库</h3>
+          <ul class="kb-list">
+            <li>闭环步进 / 舵机 / 无刷 / 谐波 / 行星减速选型对比</li>
+            <li>CAN 总线、零点标定、方向映射、轨迹规划、软限位、过流保护</li>
+            <li>URDF、正逆解、笛卡尔插补</li>
+          </ul>
         </article>
 
         <article class="kb-card">
-          <p class="kb-card-label">CATEGORY 02 · 分类占位</p>
-          <h3 class="kb-card-title">分类名称占位</h3>
-          <p class="kb-card-desc">简介占位：简要说明这个分类收录的笔记内容，后续替换为实际描述。</p>
-          <span class="kb-card-more">0 篇笔记 · 查看笔记 →</span>
+          <h3 class="kb-card-title">ACT 真机落地</h3>
+          <ul class="kb-list">
+            <li>数据采集、清洗、m6 开度编码、静止帧处理、chunk 对齐、推理延迟、执行窗口、夹爪保护</li>
+          </ul>
         </article>
 
         <article class="kb-card">
-          <p class="kb-card-label">CATEGORY 03 · 分类占位</p>
-          <h3 class="kb-card-title">分类名称占位</h3>
-          <p class="kb-card-desc">简介占位：简要说明这个分类收录的笔记内容，后续替换为实际描述。</p>
-          <span class="kb-card-more">0 篇笔记 · 查看笔记 →</span>
+          <h3 class="kb-card-title">仿真与工具链</h3>
+          <ul class="kb-list">
+            <li>MuJoCo、Rviz、MoveIt2、OpenCV 手眼标定、ROS2 接入</li>
+          </ul>
         </article>
       </div>
     </div>
@@ -124,6 +122,6 @@
   <p class="contact-dialog-note">添加请备注来意</p>
 </dialog>
 
-<script src="script.js?v=20261223c" defer></script>
+<script src="script.js?v=20261223d" defer></script>
 </body>
 </html>
