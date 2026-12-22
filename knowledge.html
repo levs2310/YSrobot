@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>知识库 | 远山学习笔记</title>
-  <meta name="description" content="远山六轴机械臂学习笔记：URDF、正运动学、逆运动学、Three.js 等开发记录。">
+  <meta name="description" content="远山六轴机械臂知识库：机械臂、运动学、嵌入式与前端三维的学习笔记。">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223b">
-  <link rel="stylesheet" href="pages.css?v=20261223b">
+  <link rel="stylesheet" href="styles.css?v=20261223c">
+  <link rel="stylesheet" href="pages.css?v=20261223c">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="knowledge" id="top">
@@ -26,7 +26,7 @@
       <div class="nav-item is-current" data-dropdown>
         <button class="nav-link nav-dropdown-toggle is-active" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navOpenMenu" data-section="opensource">开源<span class="nav-caret" aria-hidden="true"></span></button>
         <div class="nav-dropdown" id="navOpenMenu">
-          <a class="nav-dropdown-link" href="showroom/?v=20261223b"><span>项目</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
+          <a class="nav-dropdown-link" href="showroom/?v=20261223c"><span>项目</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
           <a class="nav-dropdown-link is-current" href="knowledge.html" aria-current="page"><span>知识库</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -48,7 +48,7 @@
     <div class="mobile-group" data-mobile-group>
       <button class="mobile-group-toggle is-active" type="button" aria-expanded="false" aria-controls="mobileOpenMenu" data-section="opensource"><span>开源</span><span class="mobile-group-plus" aria-hidden="true">+</span></button>
       <div class="mobile-subnav" id="mobileOpenMenu" hidden>
-        <a href="showroom/?v=20261223b"><span>项目 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
+        <a href="showroom/?v=20261223c"><span>项目 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
         <a href="knowledge.html"><span>知识库</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -60,33 +60,46 @@
   </div>
 </div>
 
-<main id="main" class="subpage-main knowledge-page">
+<main id="main" class="subpage-main ys-page">
 
-  <section class="sub-header">
+  <section class="ys-head">
     <div class="wrap">
-      <p class="sub-crumbs"><a href="index.html">首页</a><span aria-hidden="true">/</span><a href="showroom/?v=20261223b">开源</a><span aria-hidden="true">/</span><span>知识库</span></p>
-      <p class="sub-eyebrow">OPEN KNOWLEDGE BASE · LEARNING NOTES</p>
-      <p class="sub-en">Mechanics · Kinematics · Embedded · Web 3D</p>
-      <h1 class="sub-title">知识库</h1>
-      <p class="sub-lead">机械臂、运动学、嵌入式与前端三维的学习笔记，按主题分类整理，支持搜索与本地记录。</p>
+      <p class="ys-crumbs"><a href="index.html">首页</a><span aria-hidden="true">/</span><a href="showroom/?v=20261223c">开源</a><span aria-hidden="true">/</span><span>知识库</span></p>
+      <p class="ys-kicker">OPEN KNOWLEDGE BASE · 开源知识库</p>
+      <h1 class="ys-h1"><span class="h1-en">Learning Notes · Mechanics · Kinematics · Embedded</span>知识库</h1>
+      <p class="ys-sub">机械臂、运动学、嵌入式与前端三维的学习笔记，按分类整理展示。</p>
     </div>
   </section>
 
-  <section class="kb-section" aria-labelledby="kb-title">
+  <section class="kb-sec" aria-labelledby="kb-title">
     <div class="wrap">
-      <h2 class="sr-only" id="kb-title">知识库笔记</h2>
+      <h2 class="sr-only" id="kb-title">知识库分类</h2>
 
-      <div class="kb-toolbar">
-        <label class="kb-search">
-          <span class="sr-only">搜索笔记</span>
-          <input type="search" id="kbSearch" placeholder="搜索知识库（标题、标签、正文关键词…）" autocomplete="off">
-        </label>
-        <button class="kb-new-btn" id="kbNewBtn" type="button">＋ 新建笔记</button>
+      <!-- 纯展示搜索框：后续需要筛选功能时再加脚本 -->
+      <input class="kb-search" type="search" placeholder="搜索知识库（例如：URDF、正运动学、逆运动学…）" aria-label="搜索知识库" autocomplete="off">
+
+      <div class="kb-cards">
+        <article class="kb-card">
+          <p class="kb-card-label">CATEGORY 01 · 分类占位</p>
+          <h3 class="kb-card-title">分类名称占位</h3>
+          <p class="kb-card-desc">简介占位：简要说明这个分类收录的笔记内容，后续替换为实际描述。</p>
+          <span class="kb-card-more">0 篇笔记 · 查看笔记 →</span>
+        </article>
+
+        <article class="kb-card">
+          <p class="kb-card-label">CATEGORY 02 · 分类占位</p>
+          <h3 class="kb-card-title">分类名称占位</h3>
+          <p class="kb-card-desc">简介占位：简要说明这个分类收录的笔记内容，后续替换为实际描述。</p>
+          <span class="kb-card-more">0 篇笔记 · 查看笔记 →</span>
+        </article>
+
+        <article class="kb-card">
+          <p class="kb-card-label">CATEGORY 03 · 分类占位</p>
+          <h3 class="kb-card-title">分类名称占位</h3>
+          <p class="kb-card-desc">简介占位：简要说明这个分类收录的笔记内容，后续替换为实际描述。</p>
+          <span class="kb-card-more">0 篇笔记 · 查看笔记 →</span>
+        </article>
       </div>
-
-      <div class="kb-filters" id="kbFilters" role="group" aria-label="笔记分类" hidden></div>
-      <p class="kb-count" id="kbCount">正在加载…</p>
-      <div class="kb-grid" id="kbList"></div>
     </div>
   </section>
 
@@ -98,43 +111,6 @@
     <a class="footer-top" href="#top">回到顶部 ↑</a>
   </div>
 </footer>
-
-<dialog class="note-dialog kb-reader-dialog" id="readerDialog" aria-labelledby="kbReaderTitle">
-  <button class="note-dialog-close" type="button" data-reader-close aria-label="关闭笔记">×</button>
-  <article class="kb-reader" id="kbReader" aria-live="polite"></article>
-</dialog>
-
-<dialog class="note-dialog" id="noteDialog" aria-labelledby="noteDialogTitle">
-  <button class="note-dialog-close" type="button" data-note-close aria-label="关闭新建笔记">×</button>
-  <p class="sub-eyebrow">NEW NOTE · 新建笔记</p>
-  <h2 class="note-dialog-title" id="noteDialogTitle">写一篇新笔记</h2>
-  <form class="note-form" id="noteForm">
-    <label class="note-field">
-      <span>标题</span>
-      <input type="text" name="title" id="noteTitle" required maxlength="80" placeholder="例如：串口通信调试记录">
-    </label>
-    <div class="note-field-row">
-      <label class="note-field">
-        <span>分类</span>
-        <input type="text" name="category" id="noteCategory" list="noteCategories" maxlength="20" placeholder="如：硬件 / 算法 / 前端">
-        <datalist id="noteCategories"></datalist>
-      </label>
-      <label class="note-field">
-        <span>标签（逗号分隔）</span>
-        <input type="text" name="tags" id="noteTags" maxlength="80" placeholder="URDF, 调试">
-      </label>
-    </div>
-    <label class="note-field">
-      <span>正文</span>
-      <textarea name="content" id="noteContent" rows="10" required placeholder="写下你的笔记，段落之间空一行…"></textarea>
-    </label>
-    <p class="note-form-hint">先保存在本机浏览器（localStorage），不会上传；后续可以换成后端或文件存储。</p>
-    <div class="note-form-actions">
-      <button class="note-btn note-btn--ghost" type="button" data-note-close>取消</button>
-      <button class="note-btn" type="submit">保存笔记</button>
-    </div>
-  </form>
-</dialog>
 
 <dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
   <button class="contact-dialog-close" type="button" data-contact-close aria-label="关闭联系方式">×</button>
@@ -148,8 +124,6 @@
   <p class="contact-dialog-note">添加请备注来意</p>
 </dialog>
 
-<script src="script.js?v=20261223b" defer></script>
-<script src="knowledge-notes.js?v=20261223b" defer></script>
-<script src="knowledge.js?v=20261223b" defer></script>
+<script src="script.js?v=20261223c" defer></script>
 </body>
 </html>
