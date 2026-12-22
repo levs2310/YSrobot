@@ -7,8 +7,8 @@
   <meta name="description" content="远山六轴机械臂开发进度、待办清单与未来项目计划。">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223">
-  <link rel="stylesheet" href="pages.css?v=20261223">
+  <link rel="stylesheet" href="styles.css?v=20261223b">
+  <link rel="stylesheet" href="pages.css?v=20261223b">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="progress" id="top">
@@ -26,8 +26,8 @@
       <div class="nav-item" data-dropdown>
         <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navOpenMenu" data-section="opensource">开源<span class="nav-caret" aria-hidden="true"></span></button>
         <div class="nav-dropdown" id="navOpenMenu">
-          <a class="nav-dropdown-link" href="showroom/?v=20261223"><span>项目</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
-          <a class="nav-dropdown-link" href="knowledge.html?v=20261223"><span>知识库</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
+          <a class="nav-dropdown-link" href="showroom/?v=20261223b"><span>项目</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
+          <a class="nav-dropdown-link" href="knowledge.html?v=20261223b"><span>知识库</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
       <a class="nav-link" href="#contact" data-section="contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog">联系</a>
@@ -48,8 +48,8 @@
     <div class="mobile-group" data-mobile-group>
       <button class="mobile-group-toggle" type="button" aria-expanded="false" aria-controls="mobileOpenMenu" data-section="opensource"><span>开源</span><span class="mobile-group-plus" aria-hidden="true">+</span></button>
       <div class="mobile-subnav" id="mobileOpenMenu" hidden>
-        <a href="showroom/?v=20261223"><span>项目 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
-        <a href="knowledge.html?v=20261223"><span>知识库</span><span aria-hidden="true">↗</span></a>
+        <a href="showroom/?v=20261223b"><span>项目 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
+        <a href="knowledge.html?v=20261223b"><span>知识库</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <a href="#contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog"><span>联系</span><span aria-hidden="true">↗</span></a>
@@ -60,22 +60,26 @@
   </div>
 </div>
 
-<main id="main" class="subpage-main roadmap-page">
+<main id="main" class="subpage-main dev-page">
 
-  <section class="page-hero">
+  <section class="sub-header">
     <div class="wrap">
-      <p class="eyebrow">开发 · ROADMAP</p>
-      <h1 class="page-title">做到哪了，<br>下一步做什么。</h1>
-      <p class="page-lead">这里记录远山六轴机械臂的开发进度、待办清单和未来项目。</p>
+      <p class="sub-crumbs"><a href="index.html">首页</a><span aria-hidden="true">/</span><span>开发</span></p>
+      <p class="sub-eyebrow">OPEN DEVELOPMENT · BUILD LOG</p>
+      <p class="sub-en">Roadmap · Checklist · Future Projects</p>
+      <h1 class="sub-title">开发</h1>
+      <p class="sub-lead">这里记录远山六轴机械臂的开发进度、待办清单和未来项目。</p>
     </div>
   </section>
 
-  <section class="roadmap-section" id="progress" aria-labelledby="progress-title">
+  <section class="dev-section" id="progress" aria-labelledby="progress-title">
     <div class="wrap">
-      <header class="page-head">
-        <p class="eyebrow">01 / 开发进度</p>
-        <h2 id="progress-title">目前做到哪了</h2>
-      </header>
+      <p class="sec-kicker">01 · DEVELOPMENT PROGRESS</p>
+      <div class="sec-head">
+        <h2 id="progress-title">开发进度</h2>
+        <span class="sec-meta">持续更新</span>
+      </div>
+      <p class="sec-desc">目前各条开发线的完成情况。</p>
 
       <div class="progress-grid progress-grid--empty">
         <p class="page-empty">暂无进度条目。</p>
@@ -83,12 +87,14 @@
     </div>
   </section>
 
-  <section class="roadmap-section roadmap-section--tint" id="checklist" aria-labelledby="checklist-title">
+  <section class="dev-section" id="checklist" aria-labelledby="checklist-title">
     <div class="wrap">
-      <header class="page-head">
-        <p class="eyebrow">02 / 清单</p>
-        <h2 id="checklist-title">正在做，和接下来要做的</h2>
-      </header>
+      <p class="sec-kicker">02 · CHECKLIST</p>
+      <div class="sec-head">
+        <h2 id="checklist-title">清单</h2>
+        <span class="sec-meta">进行中 · 接下来 · 已完成</span>
+      </div>
+      <p class="sec-desc">正在做、接下来要做和已经完成的事项。</p>
 
       <div class="checklist-board">
         <div class="checklist-col">
@@ -112,12 +118,14 @@
     </div>
   </section>
 
-  <section class="roadmap-section" id="future" aria-labelledby="future-title">
+  <section class="dev-section" id="future" aria-labelledby="future-title">
     <div class="wrap">
-      <header class="page-head">
-        <p class="eyebrow">03 / 未来项目</p>
-        <h2 id="future-title">以后想做的</h2>
-      </header>
+      <p class="sec-kicker">03 · FUTURE PROJECTS</p>
+      <div class="sec-head">
+        <h2 id="future-title">未来项目</h2>
+        <span class="sec-meta">规划中</span>
+      </div>
+      <p class="sec-desc">之后想做的项目与方向。</p>
 
       <div class="future-grid future-grid--empty">
         <p class="page-empty">暂无规划中的项目。</p>
@@ -146,7 +154,7 @@
   <p class="contact-dialog-note">添加请备注来意</p>
 </dialog>
 
-<script src="script.js?v=20261223" defer></script>
-<script src="progress.js?v=20261223" defer></script>
+<script src="script.js?v=20261223b" defer></script>
+<script src="progress.js?v=20261223b" defer></script>
 </body>
 </html>

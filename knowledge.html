@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>知识库 | 远山学习笔记</title>
-  <meta name="description" content="远山知识库：机械臂、运动学、嵌入式与前端三维的学习笔记。">
+  <meta name="description" content="远山六轴机械臂学习笔记：URDF、正运动学、逆运动学、Three.js 等开发记录。">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223">
-  <link rel="stylesheet" href="pages.css?v=20261223">
+  <link rel="stylesheet" href="styles.css?v=20261223b">
+  <link rel="stylesheet" href="pages.css?v=20261223b">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-page="knowledge" data-nav="opensource" id="top">
+<body data-page="knowledge" id="top">
 
 <a class="skip-link" href="#main">跳到主要内容</a>
 
@@ -23,10 +23,10 @@
       <a class="nav-link" href="index.html" data-section="top">首页</a>
       <a class="nav-link" href="products.html" data-section="products">产品</a>
       <a class="nav-link" href="progress.html" data-section="progress">开发</a>
-      <div class="nav-item" data-dropdown>
+      <div class="nav-item is-current" data-dropdown>
         <button class="nav-link nav-dropdown-toggle is-active" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navOpenMenu" data-section="opensource">开源<span class="nav-caret" aria-hidden="true"></span></button>
         <div class="nav-dropdown" id="navOpenMenu">
-          <a class="nav-dropdown-link" href="showroom/?v=20261223"><span>项目</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
+          <a class="nav-dropdown-link" href="showroom/?v=20261223b"><span>项目</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
           <a class="nav-dropdown-link is-current" href="knowledge.html" aria-current="page"><span>知识库</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -46,9 +46,9 @@
     <a href="products.html"><span>产品</span><span aria-hidden="true">↗</span></a>
     <a href="progress.html"><span>开发</span><span aria-hidden="true">↗</span></a>
     <div class="mobile-group" data-mobile-group>
-      <button class="mobile-group-toggle" type="button" aria-expanded="false" aria-controls="mobileOpenMenu" data-section="opensource"><span>开源</span><span class="mobile-group-plus" aria-hidden="true">+</span></button>
+      <button class="mobile-group-toggle is-active" type="button" aria-expanded="false" aria-controls="mobileOpenMenu" data-section="opensource"><span>开源</span><span class="mobile-group-plus" aria-hidden="true">+</span></button>
       <div class="mobile-subnav" id="mobileOpenMenu" hidden>
-        <a href="showroom/?v=20261223"><span>项目 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
+        <a href="showroom/?v=20261223b"><span>项目 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
         <a href="knowledge.html"><span>知识库</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -62,36 +62,31 @@
 
 <main id="main" class="subpage-main knowledge-page">
 
-  <section class="page-hero">
+  <section class="sub-header">
     <div class="wrap">
-      <p class="eyebrow">知识库 · LEARNING NOTES</p>
-      <h1 class="page-title">学习笔记，<br>存下来才算学会。</h1>
-      <p class="page-lead">机械臂、运动学、嵌入式与前端三维的学习记录。踩过的坑和想明白的事都记在这里，方便以后回头查。</p>
+      <p class="sub-crumbs"><a href="index.html">首页</a><span aria-hidden="true">/</span><a href="showroom/?v=20261223b">开源</a><span aria-hidden="true">/</span><span>知识库</span></p>
+      <p class="sub-eyebrow">OPEN KNOWLEDGE BASE · LEARNING NOTES</p>
+      <p class="sub-en">Mechanics · Kinematics · Embedded · Web 3D</p>
+      <h1 class="sub-title">知识库</h1>
+      <p class="sub-lead">机械臂、运动学、嵌入式与前端三维的学习笔记，按主题分类整理，支持搜索与本地记录。</p>
     </div>
   </section>
 
   <section class="kb-section" aria-labelledby="kb-title">
     <div class="wrap">
-      <h2 id="kb-title" class="sr-only">笔记列表与阅读</h2>
+      <h2 class="sr-only" id="kb-title">知识库笔记</h2>
 
-      <div class="kb-layout">
-        <aside class="kb-side" aria-label="笔记目录">
-          <div class="kb-tools">
-            <label class="kb-search">
-              <span class="sr-only">搜索笔记</span>
-              <input type="search" id="kbSearch" placeholder="搜索标题、标签或内容…" autocomplete="off">
-            </label>
-            <button class="kb-new-btn" id="kbNewBtn" type="button">＋ 新建笔记</button>
-          </div>
-          <div class="kb-filters" id="kbFilters" role="group" aria-label="笔记分类"></div>
-          <p class="kb-count" id="kbCount">正在加载…</p>
-          <div class="kb-list" id="kbList"></div>
-        </aside>
-
-        <article class="kb-reader" id="kbReader" aria-live="polite">
-          <!-- 阅读区由 knowledge.js 渲染 -->
-        </article>
+      <div class="kb-toolbar">
+        <label class="kb-search">
+          <span class="sr-only">搜索笔记</span>
+          <input type="search" id="kbSearch" placeholder="搜索知识库（标题、标签、正文关键词…）" autocomplete="off">
+        </label>
+        <button class="kb-new-btn" id="kbNewBtn" type="button">＋ 新建笔记</button>
       </div>
+
+      <div class="kb-filters" id="kbFilters" role="group" aria-label="笔记分类" hidden></div>
+      <p class="kb-count" id="kbCount">正在加载…</p>
+      <div class="kb-grid" id="kbList"></div>
     </div>
   </section>
 
@@ -104,9 +99,14 @@
   </div>
 </footer>
 
+<dialog class="note-dialog kb-reader-dialog" id="readerDialog" aria-labelledby="kbReaderTitle">
+  <button class="note-dialog-close" type="button" data-reader-close aria-label="关闭笔记">×</button>
+  <article class="kb-reader" id="kbReader" aria-live="polite"></article>
+</dialog>
+
 <dialog class="note-dialog" id="noteDialog" aria-labelledby="noteDialogTitle">
   <button class="note-dialog-close" type="button" data-note-close aria-label="关闭新建笔记">×</button>
-  <p class="eyebrow">新建笔记</p>
+  <p class="sub-eyebrow">NEW NOTE · 新建笔记</p>
   <h2 class="note-dialog-title" id="noteDialogTitle">写一篇新笔记</h2>
   <form class="note-form" id="noteForm">
     <label class="note-field">
@@ -148,8 +148,8 @@
   <p class="contact-dialog-note">添加请备注来意</p>
 </dialog>
 
-<script src="script.js?v=20261223" defer></script>
-<script src="knowledge-notes.js?v=20261223" defer></script>
-<script src="knowledge.js?v=20261223" defer></script>
+<script src="script.js?v=20261223b" defer></script>
+<script src="knowledge-notes.js?v=20261223b" defer></script>
+<script src="knowledge.js?v=20261223b" defer></script>
 </body>
 </html>
