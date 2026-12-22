@@ -7,8 +7,8 @@
   <meta name="description" content="远山已有项目与未开项目：桌面级六轴机械臂 L1 / L2 / Lite，以及开源灵巧手、仿生机械人脸、人形机器人、数字人生命、脑机控制。">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223d">
-  <link rel="stylesheet" href="pages.css?v=20261223d">
+  <link rel="stylesheet" href="styles.css?v=20261223e">
+  <link rel="stylesheet" href="pages.css?v=20261223e">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="progress" id="top">
@@ -22,12 +22,52 @@
     <nav class="desktop-nav" aria-label="主导航">
       <a class="nav-link" href="index.html" data-section="top">首页</a>
       <a class="nav-link" href="products.html" data-section="products">产品</a>
-      <a class="nav-link is-active" href="#top" data-section="progress" aria-current="page">项目</a>
+      <div class="nav-item nav-item--projects is-current" data-dropdown>
+        <button class="nav-link nav-dropdown-toggle is-active" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navProjectsMenu" data-section="progress" aria-current="page">项目<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-dropdown nav-dropdown--mega" id="navProjectsMenu" role="menu" aria-label="项目列表">
+          <div class="proj-menu-cols">
+            <section class="proj-menu-col">
+              <div class="proj-menu-head">
+                <span class="proj-menu-num">01</span>
+                <strong>已有项目</strong>
+                <em>已开源</em>
+              </div>
+              <ul class="proj-menu-list">
+                <li>
+                  <a class="proj-menu-row" href="products.html">
+                    <span class="proj-menu-code">P1</span>
+                    <span class="proj-menu-name">桌面级六轴机械臂 L1 / L2 / Lite</span>
+                    <span class="proj-menu-status is-live">已开源</span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+            <section class="proj-menu-col">
+              <div class="proj-menu-head">
+                <span class="proj-menu-num">02</span>
+                <strong>未开项目</strong>
+                <em>规划中</em>
+              </div>
+              <ul class="proj-menu-list">
+                <li><span class="proj-menu-row"><span class="proj-menu-code">P2</span><span class="proj-menu-name">开源灵巧手</span><span class="proj-menu-status">未开</span></span></li>
+                <li><span class="proj-menu-row"><span class="proj-menu-code">P3</span><span class="proj-menu-name">仿生机械人脸</span><span class="proj-menu-status">未开</span></span></li>
+                <li><span class="proj-menu-row"><span class="proj-menu-code">P4</span><span class="proj-menu-name">人形机器人</span><span class="proj-menu-status">未开</span></span></li>
+                <li><span class="proj-menu-row"><span class="proj-menu-code">P5</span><span class="proj-menu-name">数字人生命</span><span class="proj-menu-status">未开</span></span></li>
+                <li><span class="proj-menu-row"><span class="proj-menu-code">P6</span><span class="proj-menu-name">脑机控制</span><span class="proj-menu-status">未开</span></span></li>
+              </ul>
+            </section>
+          </div>
+          <div class="proj-menu-foot">
+            <span>1 个已开源 · 5 个未开项目</span>
+            <a href="progress.html">查看全部项目 →</a>
+          </div>
+        </div>
+      </div>
       <div class="nav-item" data-dropdown>
         <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navOpenMenu" data-section="opensource">开源<span class="nav-caret" aria-hidden="true"></span></button>
         <div class="nav-dropdown" id="navOpenMenu">
-          <a class="nav-dropdown-link" href="showroom/?v=20261223d"><span>展示</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
-          <a class="nav-dropdown-link" href="knowledge.html?v=20261223d"><span>知识库</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
+          <a class="nav-dropdown-link" href="showroom/?v=20261223e"><span>展示</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
+          <a class="nav-dropdown-link" href="knowledge.html?v=20261223e"><span>知识库</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
       <a class="nav-link" href="#contact" data-section="contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog">联系</a>
@@ -48,8 +88,8 @@
     <div class="mobile-group" data-mobile-group>
       <button class="mobile-group-toggle" type="button" aria-expanded="false" aria-controls="mobileOpenMenu" data-section="opensource"><span>开源</span><span class="mobile-group-plus" aria-hidden="true">+</span></button>
       <div class="mobile-subnav" id="mobileOpenMenu" hidden>
-        <a href="showroom/?v=20261223d"><span>展示 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
-        <a href="knowledge.html?v=20261223d"><span>知识库</span><span aria-hidden="true">↗</span></a>
+        <a href="showroom/?v=20261223e"><span>展示 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
+        <a href="knowledge.html?v=20261223e"><span>知识库</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <a href="#contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog"><span>联系</span><span aria-hidden="true">↗</span></a>
@@ -130,6 +170,6 @@
   <p class="contact-dialog-note">添加请备注来意</p>
 </dialog>
 
-<script src="script.js?v=20261223d" defer></script>
+<script src="script.js?v=20261223e" defer></script>
 </body>
 </html>
