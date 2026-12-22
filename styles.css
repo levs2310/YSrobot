@@ -170,7 +170,7 @@ ul {
   justify-self: center;
   display: flex;
   align-items: center;
-  gap: 68px;
+  gap: 54px;
 }
 
 .nav-link {
@@ -201,6 +201,122 @@ ul {
 .nav-link:hover::after,
 .nav-link.is-active::after {
   right: 0;
+}
+
+/* 开源下拉 */
+
+.nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-dropdown-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: #5b6879;
+  font-family: inherit;
+  font-size: 19px;
+  line-height: 1.75;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+
+.nav-caret {
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: .6;
+  transform: rotate(45deg);
+  transition: transform .22s var(--ease), margin-top .22s var(--ease);
+}
+
+.nav-item.is-open .nav-caret {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  z-index: 20;
+  min-width: 232px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: 0 18px 40px rgba(18, 60, 100, .12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px);
+  transition: opacity .2s ease, transform .2s var(--ease), visibility .2s;
+}
+
+.nav-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+
+.nav-item.is-open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.nav-dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  transition: background .2s ease;
+}
+
+.nav-dropdown-link:hover,
+.nav-dropdown-link:focus-visible {
+  background: var(--paper-deep);
+  outline: none;
+}
+
+.nav-dropdown-link.is-current {
+  background: #eef6fd;
+}
+
+.nav-dropdown-num {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-dropdown-body {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.nav-dropdown-body strong {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+
+.nav-dropdown-body em {
+  color: var(--muted);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: .03em;
 }
 
 .menu-toggle {
@@ -301,6 +417,78 @@ ul {
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
+}
+
+/* 移动端：开源分组 */
+
+.mobile-group-toggle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  padding: 27px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: clamp(35px, 8.8vw, 48px);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.mobile-group-toggle.is-current {
+  color: var(--ink);
+}
+
+.mobile-group-plus {
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+  transition: transform .25s var(--ease);
+}
+
+.mobile-group.is-open .mobile-group-plus {
+  transform: rotate(45deg);
+}
+
+.mobile-subnav {
+  padding: 2px 0 6px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-subnav[hidden] {
+  display: none;
+}
+
+.mobile-nav .mobile-subnav a {
+  padding: 13px 0;
+  border-bottom: 0;
+  font-family: var(--serif);
+  font-size: clamp(19px, 4.6vw, 24px);
+  color: var(--muted);
+}
+
+.mobile-nav .mobile-subnav a:hover,
+.mobile-nav .mobile-subnav a:focus-visible {
+  color: var(--ink);
+}
+
+.mobile-subnav em {
+  margin-right: 10px;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: .08em;
+}
+
+.mobile-nav .mobile-subnav a span:last-child {
+  font-size: 12px;
 }
 
 .mobile-meta {
@@ -1299,7 +1487,7 @@ a.cd-value:hover {
   }
 
   .desktop-nav {
-    gap: 48px;
+    gap: 36px;
   }
 
   .hero-products {

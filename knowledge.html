@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库 | 远山学习笔记</title>
+  <meta name="description" content="远山知识库：机械臂、运动学、嵌入式与前端三维的学习笔记。">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="knowledge" data-nav="opensource" id="top">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="远山 首页">远山</a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="index.html" data-section="top">首页</a>
+      <a class="nav-link" href="products.html" data-section="products">产品</a>
+      <a class="nav-link" href="progress.html" data-section="progress">开发</a>
+      <div class="nav-item" data-dropdown>
+        <button class="nav-link nav-dropdown-toggle is-active" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navOpenMenu" data-section="opensource">开源<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-dropdown" id="navOpenMenu">
+          <a class="nav-dropdown-link" href="showroom/"><span class="nav-dropdown-num">01</span><span class="nav-dropdown-body"><strong>项目</strong><em>Lite 3D 展厅</em></span></a>
+          <a class="nav-dropdown-link is-current" href="knowledge.html" aria-current="page"><span class="nav-dropdown-num">02</span><span class="nav-dropdown-body"><strong>知识库</strong><em>学习笔记</em></span></a>
+        </div>
+      </div>
+      <a class="nav-link" href="#contact" data-section="contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog">联系</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <span class="menu-label">菜单</span>
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <a href="index.html"><span>首页</span><span aria-hidden="true">↗</span></a>
+    <a href="products.html"><span>产品</span><span aria-hidden="true">↗</span></a>
+    <a href="progress.html"><span>开发</span><span aria-hidden="true">↗</span></a>
+    <div class="mobile-group" data-mobile-group>
+      <button class="mobile-group-toggle" type="button" aria-expanded="false" aria-controls="mobileOpenMenu" data-section="opensource"><span>开源</span><span class="mobile-group-plus" aria-hidden="true">+</span></button>
+      <div class="mobile-subnav" id="mobileOpenMenu" hidden>
+        <a href="showroom/"><span><em>01</em>项目 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
+        <a href="knowledge.html"><span><em>02</em>知识库</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a href="#contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog"><span>联系</span><span aria-hidden="true">↗</span></a>
+  </nav>
+  <div class="mobile-meta">
+    <span>六轴机械臂</span>
+    <a href="mailto:2310705652@qq.com">2310705652@qq.com</a>
+  </div>
+</div>
+
+<main id="main" class="subpage-main knowledge-page">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">知识库 · LEARNING NOTES</p>
+      <h1 class="page-title">学习笔记，<br>存下来才算学会。</h1>
+      <p class="page-lead">机械臂、运动学、嵌入式与前端三维的学习记录。踩过的坑和想明白的事都记在这里，方便以后回头查。</p>
+    </div>
+  </section>
+
+  <section class="kb-section" aria-labelledby="kb-title">
+    <div class="wrap">
+      <h2 id="kb-title" class="sr-only">笔记列表与阅读</h2>
+
+      <div class="kb-layout">
+        <aside class="kb-side" aria-label="笔记目录">
+          <div class="kb-tools">
+            <label class="kb-search">
+              <span class="sr-only">搜索笔记</span>
+              <input type="search" id="kbSearch" placeholder="搜索标题、标签或内容…" autocomplete="off">
+            </label>
+            <button class="kb-new-btn" id="kbNewBtn" type="button">＋ 新建笔记</button>
+          </div>
+          <div class="kb-filters" id="kbFilters" role="group" aria-label="笔记分类"></div>
+          <p class="kb-count" id="kbCount">正在加载…</p>
+          <div class="kb-list" id="kbList"></div>
+        </aside>
+
+        <article class="kb-reader" id="kbReader" aria-live="polite">
+          <!-- 阅读区由 knowledge.js 渲染 -->
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>2026.11</span>
+    <a class="footer-top" href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<dialog class="note-dialog" id="noteDialog" aria-labelledby="noteDialogTitle">
+  <button class="note-dialog-close" type="button" data-note-close aria-label="关闭新建笔记">×</button>
+  <p class="eyebrow">新建笔记</p>
+  <h2 class="note-dialog-title" id="noteDialogTitle">写一篇新笔记</h2>
+  <form class="note-form" id="noteForm">
+    <label class="note-field">
+      <span>标题</span>
+      <input type="text" name="title" id="noteTitle" required maxlength="80" placeholder="例如：串口通信调试记录">
+    </label>
+    <div class="note-field-row">
+      <label class="note-field">
+        <span>分类</span>
+        <input type="text" name="category" id="noteCategory" list="noteCategories" maxlength="20" placeholder="如：硬件 / 算法 / 前端">
+        <datalist id="noteCategories"></datalist>
+      </label>
+      <label class="note-field">
+        <span>标签（逗号分隔）</span>
+        <input type="text" name="tags" id="noteTags" maxlength="80" placeholder="URDF, 调试">
+      </label>
+    </div>
+    <label class="note-field">
+      <span>正文</span>
+      <textarea name="content" id="noteContent" rows="10" required placeholder="写下你的笔记，段落之间空一行…"></textarea>
+    </label>
+    <p class="note-form-hint">先保存在本机浏览器（localStorage），不会上传；后续可以换成后端或文件存储。</p>
+    <div class="note-form-actions">
+      <button class="note-btn note-btn--ghost" type="button" data-note-close>取消</button>
+      <button class="note-btn" type="submit">保存笔记</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
+  <button class="contact-dialog-close" type="button" data-contact-close aria-label="关闭联系方式">×</button>
+  <p class="eyebrow">联系</p>
+  <h2 class="contact-dialog-title" id="contactDialogTitle">联系方式</h2>
+  <div class="contact-dialog-list">
+    <div class="contact-dialog-row"><span class="cd-label">微信</span><span class="cd-value">abc618745</span></div>
+    <div class="contact-dialog-row"><span class="cd-label">电话</span><a class="cd-value" href="tel:+8617357827277">173 5782 7277</a></div>
+    <div class="contact-dialog-row"><span class="cd-label">邮箱</span><a class="cd-value" href="mailto:2310705652@qq.com">2310705652@qq.com</a></div>
+  </div>
+  <p class="contact-dialog-note">添加请备注来意</p>
+</dialog>
+
+<script src="script.js" defer></script>
+<script src="knowledge-notes.js" defer></script>
+<script src="knowledge.js" defer></script>
+</body>
+</html>

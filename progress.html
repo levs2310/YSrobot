@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开发 | 远山六轴机械臂 Lite / L1 / L2</title>
+  <meta name="description" content="远山六轴机械臂开发进度、待办清单与未来项目计划。">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="progress" id="top">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="远山 首页">远山</a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="index.html" data-section="top">首页</a>
+      <a class="nav-link" href="products.html" data-section="products">产品</a>
+      <a class="nav-link is-active" href="#top" data-section="progress" aria-current="page">开发</a>
+      <div class="nav-item" data-dropdown>
+        <button class="nav-link nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navOpenMenu" data-section="opensource">开源<span class="nav-caret" aria-hidden="true"></span></button>
+        <div class="nav-dropdown" id="navOpenMenu">
+          <a class="nav-dropdown-link" href="showroom/"><span class="nav-dropdown-num">01</span><span class="nav-dropdown-body"><strong>项目</strong><em>Lite 3D 展厅</em></span></a>
+          <a class="nav-dropdown-link" href="knowledge.html"><span class="nav-dropdown-num">02</span><span class="nav-dropdown-body"><strong>知识库</strong><em>学习笔记</em></span></a>
+        </div>
+      </div>
+      <a class="nav-link" href="#contact" data-section="contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog">联系</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <span class="menu-label">菜单</span>
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <a href="index.html"><span>首页</span><span aria-hidden="true">↗</span></a>
+    <a href="products.html"><span>产品</span><span aria-hidden="true">↗</span></a>
+    <a href="#top"><span>开发</span><span aria-hidden="true">↗</span></a>
+    <div class="mobile-group" data-mobile-group>
+      <button class="mobile-group-toggle" type="button" aria-expanded="false" aria-controls="mobileOpenMenu" data-section="opensource"><span>开源</span><span class="mobile-group-plus" aria-hidden="true">+</span></button>
+      <div class="mobile-subnav" id="mobileOpenMenu" hidden>
+        <a href="showroom/"><span><em>01</em>项目 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
+        <a href="knowledge.html"><span><em>02</em>知识库</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a href="#contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog"><span>联系</span><span aria-hidden="true">↗</span></a>
+  </nav>
+  <div class="mobile-meta">
+    <span>六轴机械臂</span>
+    <a href="mailto:2310705652@qq.com">2310705652@qq.com</a>
+  </div>
+</div>
+
+<main id="main" class="subpage-main roadmap-page">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">开发 · ROADMAP</p>
+      <h1 class="page-title">做到哪了，<br>下一步做什么。</h1>
+      <p class="page-lead">这里记录远山六轴机械臂的开发进度、待办清单和未来项目。</p>
+    </div>
+  </section>
+
+  <section class="roadmap-section" id="progress" aria-labelledby="progress-title">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">01 / 开发进度</p>
+        <h2 id="progress-title">目前做到哪了</h2>
+      </header>
+
+      <div class="progress-grid progress-grid--empty">
+        <p class="page-empty">暂无进度条目。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-section roadmap-section--tint" id="checklist" aria-labelledby="checklist-title">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">02 / 清单</p>
+        <h2 id="checklist-title">正在做，和接下来要做的</h2>
+      </header>
+
+      <div class="checklist-board">
+        <div class="checklist-col">
+          <h3 class="checklist-col-title"><span>进行中</span><em>DOING</em></h3>
+          <ul class="check-list"></ul>
+          <p class="check-empty">暂无条目</p>
+        </div>
+
+        <div class="checklist-col">
+          <h3 class="checklist-col-title"><span>接下来</span><em>NEXT</em></h3>
+          <ul class="check-list"></ul>
+          <p class="check-empty">暂无条目</p>
+        </div>
+
+        <div class="checklist-col">
+          <h3 class="checklist-col-title"><span>已完成</span><em>DONE</em></h3>
+          <ul class="check-list"></ul>
+          <p class="check-empty">暂无条目</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="roadmap-section" id="future" aria-labelledby="future-title">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">03 / 未来项目</p>
+        <h2 id="future-title">以后想做的</h2>
+      </header>
+
+      <div class="future-grid future-grid--empty">
+        <p class="page-empty">暂无规划中的项目。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>2026.11</span>
+    <a class="footer-top" href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
+  <button class="contact-dialog-close" type="button" data-contact-close aria-label="关闭联系方式">×</button>
+  <p class="eyebrow">联系</p>
+  <h2 class="contact-dialog-title" id="contactDialogTitle">联系方式</h2>
+  <div class="contact-dialog-list">
+    <div class="contact-dialog-row"><span class="cd-label">微信</span><span class="cd-value">abc618745</span></div>
+    <div class="contact-dialog-row"><span class="cd-label">电话</span><a class="cd-value" href="tel:+8617357827277">173 5782 7277</a></div>
+    <div class="contact-dialog-row"><span class="cd-label">邮箱</span><a class="cd-value" href="mailto:2310705652@qq.com">2310705652@qq.com</a></div>
+  </div>
+  <p class="contact-dialog-note">添加请备注来意</p>
+</dialog>
+
+<script src="script.js" defer></script>
+<script src="progress.js" defer></script>
+</body>
+</html>

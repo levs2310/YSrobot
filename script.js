@@ -5,23 +5,53 @@
   const menuLabel = menuToggle ? menuToggle.querySelector('.menu-label') : null;
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const page = document.body.dataset.page || 'home';
-  const sectionIds = page === 'home' ? ['top', 'contact'] : [page];
+  const navKey = document.body.dataset.nav || page;
+  const sectionIds = page === 'home' ? ['top', 'contact'] : [];
   const sections = sectionIds.map((id) => document.getElementById(id));
   const desktopQuery = window.matchMedia('(min-width: 901px)');
 
   let menuOpen = false;
   let scrollQueued = false;
 
+  /* 移动端：开源分组展开 / 收起 */
+  const mobileGroups = Array.from(document.querySelectorAll('[data-mobile-group]'));
+  const closeMobileGroups = () => {
+    mobileGroups.forEach((group) => {
+      group.classList.remove('is-open');
+      const toggle = group.querySelector('.mobile-group-toggle');
+      const sub = group.querySelector('.mobile-subnav');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      if (sub) sub.hidden = true;
+    });
+  };
+
+  mobileGroups.forEach((group) => {
+    const toggle = group.querySelector('.mobile-group-toggle');
+    const sub = group.querySelector('.mobile-subnav');
+    if (!toggle || !sub) return;
+    toggle.addEventListener('click', () => {
+      const open = !group.classList.contains('is-open');
+      group.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      sub.hidden = !open;
+    });
+  });
+
   const setMenu = (open) => {
     menuOpen = open;
+    if (!open) closeMobileGroups();
     document.body.classList.toggle('menu-open', open);
-    mobileMenu.classList.toggle('is-open', open);
-    mobileMenu.setAttribute('aria-hidden', String(!open));
-    mobileMenu.inert = !open;
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    if (mobileMenu) {
+      mobileMenu.classList.toggle('is-open', open);
+      mobileMenu.setAttribute('aria-hidden', String(!open));
+      mobileMenu.inert = !open;
+    }
+    if (menuToggle) {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    }
     if (menuLabel) menuLabel.textContent = open ? '关闭' : '菜单';
-    if (open) {
+    if (open && mobileMenu) {
       const firstLink = mobileMenu.querySelector('a');
       if (firstLink) window.setTimeout(() => firstLink.focus(), 80);
     }
@@ -29,12 +59,61 @@
 
   if (mobileMenu) mobileMenu.inert = true;
 
-  if (menuToggle) {
+  if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', () => setMenu(!menuOpen));
   }
 
-  mobileMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenu(false));
+  if (mobileMenu) {
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+  }
+
+  /* 桌面端：开源下拉 */
+  const dropdownItems = Array.from(document.querySelectorAll('[data-dropdown]'));
+  const closeDropdowns = (except) => {
+    dropdownItems.forEach((item) => {
+      if (item === except) return;
+      item.classList.remove('is-open');
+      const toggle = item.querySelector('.nav-dropdown-toggle');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  dropdownItems.forEach((item) => {
+    const toggle = item.querySelector('.nav-dropdown-toggle');
+    if (!toggle) return;
+
+    const setOpen = (open) => {
+      if (open) closeDropdowns(item);
+      item.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      setOpen(!item.classList.contains('is-open'));
+    });
+
+    item.addEventListener('mouseenter', () => {
+      if (desktopQuery.matches) setOpen(true);
+    });
+
+    item.addEventListener('mouseleave', () => {
+      if (!desktopQuery.matches) return;
+      if (item.contains(document.activeElement)) return;
+      setOpen(false);
+    });
+
+    item.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && item.contains(event.relatedTarget)) return;
+      if (desktopQuery.matches && item.matches(':hover')) return;
+      setOpen(false);
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-dropdown]')) closeDropdowns();
   });
 
   const contactDialog = document.getElementById('contactDialog');
@@ -82,15 +161,22 @@
     contactDialog.addEventListener('close', () => {
       document.body.classList.remove('dialog-open');
       if (!lastContactTrigger) return;
-      const focusTarget = mobileMenu.contains(lastContactTrigger) ? menuToggle : lastContactTrigger;
+      const focusTarget = mobileMenu && mobileMenu.contains(lastContactTrigger) ? menuToggle : lastContactTrigger;
       window.requestAnimationFrame(() => focusTarget.focus());
     });
   }
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menuOpen) {
+    if (event.key !== 'Escape') return;
+    if (menuOpen) {
       setMenu(false);
-      menuToggle.focus();
+      if (menuToggle) menuToggle.focus();
+    }
+    const openDropdown = dropdownItems.find((item) => item.classList.contains('is-open'));
+    if (openDropdown) {
+      closeDropdowns();
+      const toggle = openDropdown.querySelector('.nav-dropdown-toggle');
+      if (toggle) toggle.focus();
     }
   });
 
@@ -106,10 +192,10 @@
 
   const updateScrollState = () => {
     const y = window.scrollY || window.pageYOffset;
-    header.classList.toggle('is-scrolled', y > 8);
+    if (header) header.classList.toggle('is-scrolled', y > 8);
 
-    const marker = y + header.offsetHeight + 44;
-    let current = page === 'home' ? 'top' : page;
+    const marker = y + (header ? header.offsetHeight : 0) + 44;
+    let current = page === 'home' ? 'top' : navKey;
 
     sections.forEach((section, index) => {
       if (section && section.offsetTop <= marker) {
@@ -117,7 +203,7 @@
       }
     });
 
-    if (document.documentElement.scrollHeight > window.innerHeight + 120 &&
+    if (sections.length && document.documentElement.scrollHeight > window.innerHeight + 120 &&
         y + window.innerHeight >= document.documentElement.scrollHeight - 4) {
       current = sectionIds[sectionIds.length - 1];
     }
@@ -130,6 +216,10 @@
       } else {
         link.removeAttribute('aria-current');
       }
+    });
+
+    document.querySelectorAll('.mobile-group-toggle[data-section]').forEach((el) => {
+      el.classList.toggle('is-current', el.dataset.section === current);
     });
 
     scrollQueued = false;
