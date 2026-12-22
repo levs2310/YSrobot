@@ -247,16 +247,16 @@ ul {
   position: absolute;
   top: calc(100% + 14px);
   left: 50%;
-  z-index: 20;
-  min-width: 232px;
-  padding: 8px;
+  z-index: 30;
+  min-width: 136px;
+  padding: 6px;
   border: 1px solid var(--line);
   background: var(--white);
-  box-shadow: 0 18px 40px rgba(18, 60, 100, .12);
+  box-shadow: 0 16px 36px rgba(18, 60, 100, .12);
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, -6px);
-  transition: opacity .2s ease, transform .2s var(--ease), visibility .2s;
+  transform: translate(-50%, -4px);
+  transition: opacity .18s ease, transform .18s var(--ease), visibility .18s;
 }
 
 .nav-dropdown::before {
@@ -277,46 +277,33 @@ ul {
 .nav-dropdown-link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  transition: background .2s ease;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 9px 12px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease;
 }
 
 .nav-dropdown-link:hover,
 .nav-dropdown-link:focus-visible {
   background: var(--paper-deep);
+  color: var(--accent-dark);
   outline: none;
 }
 
 .nav-dropdown-link.is-current {
-  background: #eef6fd;
+  color: var(--accent-dark);
+  font-weight: 550;
 }
 
-.nav-dropdown-num {
+.nav-dropdown-arrow {
   color: var(--accent);
   font-size: 11px;
-  letter-spacing: .08em;
-  font-variant-numeric: tabular-nums;
-}
-
-.nav-dropdown-body {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.35;
-}
-
-.nav-dropdown-body strong {
-  font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: .04em;
-}
-
-.nav-dropdown-body em {
-  color: var(--muted);
-  font-style: normal;
-  font-size: 11px;
-  letter-spacing: .03em;
+  line-height: 1;
 }
 
 .menu-toggle {
@@ -476,15 +463,6 @@ ul {
 .mobile-nav .mobile-subnav a:hover,
 .mobile-nav .mobile-subnav a:focus-visible {
   color: var(--ink);
-}
-
-.mobile-subnav em {
-  margin-right: 10px;
-  color: var(--accent);
-  font-family: var(--sans);
-  font-size: 11px;
-  font-style: normal;
-  letter-spacing: .08em;
 }
 
 .mobile-nav .mobile-subnav a span:last-child {

@@ -83,25 +83,35 @@
   dropdownItems.forEach((item) => {
     const toggle = item.querySelector('.nav-dropdown-toggle');
     if (!toggle) return;
+    let openedByHover = false;
 
     const setOpen = (open) => {
       if (open) closeDropdowns(item);
       item.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
+      if (!open) openedByHover = false;
     };
 
     toggle.addEventListener('click', (event) => {
       event.preventDefault();
+      /* 悬停已经打开时，点击保持展开，避免“移上去打开、点一下又关掉” */
+      if (item.classList.contains('is-open') && openedByHover) {
+        openedByHover = false;
+        return;
+      }
       setOpen(!item.classList.contains('is-open'));
     });
 
     item.addEventListener('mouseenter', () => {
-      if (desktopQuery.matches) setOpen(true);
+      if (!desktopQuery.matches) return;
+      if (!item.classList.contains('is-open')) {
+        openedByHover = true;
+        setOpen(true);
+      }
     });
 
     item.addEventListener('mouseleave', () => {
       if (!desktopQuery.matches) return;
-      if (item.contains(document.activeElement)) return;
       setOpen(false);
     });
 
