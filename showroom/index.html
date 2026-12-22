@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D 展厅 | 远山 Lite 开源六轴机械臂 · YSrobot</title>
+  <meta name="description" content="远山 Lite 六轴机械臂 3D 展厅：和开源资料同一份真实 URDF 模型，拖动末端小球或使用键盘控制机械臂，360° 查看结构。">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="showroom.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="opensource" id="top" class="showroom-page">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="YSrobot 首页">YSrobot</a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <a class="nav-link" href="../index.html" data-section="top">首页</a>
+      <a class="nav-link" href="../products.html" data-section="products">产品</a>
+      <a class="nav-link is-active" href="./" data-section="opensource" aria-current="page">开源</a>
+      <a class="nav-link" href="#contact" data-section="contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog">联系</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
+      <span class="menu-label">菜单</span>
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <a href="../index.html"><span>首页</span><span aria-hidden="true">↗</span></a>
+    <a href="../products.html"><span>产品</span><span aria-hidden="true">↗</span></a>
+    <a href="./"><span>开源</span><span aria-hidden="true">↗</span></a>
+    <a href="#contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog"><span>联系</span><span aria-hidden="true">↗</span></a>
+  </nav>
+  <div class="mobile-meta">
+    <span>六轴机械臂</span>
+    <a href="mailto:2310705652@qq.com">2310705652@qq.com</a>
+  </div>
+</div>
+
+<main id="main" class="subpage-main">
+
+  <section class="showroom" id="opensource" aria-labelledby="showroomTitle">
+    <div class="wrap">
+
+      <header class="showroom-head">
+        <div class="showroom-head-main">
+          <p class="eyebrow">3D 展厅 · OPEN SOURCE</p>
+          <h1 class="showroom-title" id="showroomTitle">远山 Lite，<span>转起来看</span></h1>
+        </div>
+        <p class="showroom-lead">这是远山 Lite 真实的 URDF 运动学模型——和开源资料里的结构文件是同一份。默认全部关节 0° 初始姿态：拖动末端小球让机械臂跟随，或开启键盘控制模式用按键操控，也可以拖动右侧滑杆逐关节查看。</p>
+      </header>
+
+      <div class="showroom-layout">
+
+        <div class="stage-card">
+          <div class="stage" id="stage">
+            <div class="stage-toolbar">
+              <button class="stage-btn" id="btnAutoRotate" type="button" aria-pressed="false">自动旋转</button>
+              <button class="stage-btn" id="btnResetView" type="button">重置视角</button>
+            </div>
+
+            <p class="stage-hint" aria-hidden="true">
+              <span class="hint-desktop">左键拖动旋转 · 滚轮缩放 · 拖动末端小球控制机械臂</span>
+              <span class="hint-touch">单指拖动旋转 · 双指缩放 · 拖动末端小球控制机械臂</span>
+            </p>
+
+            <div class="stage-loading" id="stageLoading" role="status" aria-live="polite">
+              <span class="stage-spinner" aria-hidden="true"></span>
+              <span id="stageLoadingText">正在加载 Lite 模型…</span>
+            </div>
+
+            <div class="stage-fallback" id="stageFallback" hidden>
+              <img src="../images/products/yuanshan-lite-photo.jpg" width="1600" height="1600" alt="远山 Lite 六轴机械臂产品图">
+              <p id="stageFallbackText">当前浏览器没能启用 WebGL，先看看远山 Lite 的产品图吧。</p>
+            </div>
+          </div>
+
+          <div class="stage-bar">
+            <button class="stage-btn key-mode-toggle" id="btnKeyMode" type="button" aria-pressed="false" aria-controls="keyPanel">键盘控制模式</button>
+            <span class="stage-bar-note" id="stageBarNote">默认 0° 初始姿态 · 拖动末端小球可让机械臂跟随</span>
+          </div>
+          <div class="key-panel" id="keyPanel" role="group" aria-label="键盘控制按键" hidden></div>
+        </div>
+
+        <aside class="control-panel" aria-label="关节控制">
+          <div class="panel-top">
+            <div>
+              <p class="eyebrow">关节控制</p>
+              <h2 class="panel-title">六个关节，实时联动</h2>
+            </div>
+            <button class="panel-reset" id="btnZero" type="button">全部归零</button>
+          </div>
+
+          <div class="joints" id="joints"><!-- 滑杆由 showroom.js 按 URDF 关节顺序生成 --></div>
+
+          <div class="readout">
+            <span class="readout-label">末端位置 · mm</span>
+            <div class="readout-values" id="eeReadout" aria-live="off">
+              <span>X <b id="eeX">—</b></span>
+              <span>Y <b id="eeY">—</b></span>
+              <span>Z <b id="eeZ">—</b></span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+      <div class="showroom-foot">
+        <p class="showroom-note">模型与角度来自 <code>YS-Lite-arm</code> 开源仓库的 URDF + STL。纯前端实时计算，不需要安装软件。</p>
+        <div class="product-links">
+          <a class="product-link" href="https://v.douyin.com/Csjc9ihJbDg/" target="_blank" rel="noopener">完整教程</a>
+          <a class="product-link" href="https://github.com/levs2310/YS-Lite-arm" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a class="product-link" href="https://github.com/levs2310/YS-Lite-arm/archive/refs/heads/main.zip" target="_blank" rel="noopener">资料下载</a>
+          <a class="product-link" href="https://m.tb.cn/h.jsQFf3L?tk=z3Uu68ttUzO" target="_blank" rel="noopener">购买链接</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>2026.11</span>
+    <a class="footer-top" href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
+  <button class="contact-dialog-close" type="button" data-contact-close aria-label="关闭联系方式">×</button>
+  <p class="eyebrow">联系</p>
+  <h2 class="contact-dialog-title" id="contactDialogTitle">联系方式</h2>
+  <div class="contact-dialog-list">
+    <div class="contact-dialog-row"><span class="cd-label">微信</span><span class="cd-value">abc618745</span></div>
+    <div class="contact-dialog-row"><span class="cd-label">电话</span><a class="cd-value" href="tel:+8617357827277">173 5782 7277</a></div>
+    <div class="contact-dialog-row"><span class="cd-label">邮箱</span><a class="cd-value" href="mailto:2310705652@qq.com">2310705652@qq.com</a></div>
+  </div>
+  <p class="contact-dialog-note">添加请备注来意</p>
+</dialog>
+
+<script src="../script.js" defer></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+<script type="module" src="./showroom.js"></script>
+</body>
+</html>
