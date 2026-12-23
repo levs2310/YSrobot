@@ -93,6 +93,11 @@
     };
 
     toggle.addEventListener('click', (event) => {
+      /* 链接型菜单（项目/开源）：点击直接进入默认页面 */
+      if (toggle.tagName === 'A' && toggle.getAttribute('href')) {
+        setOpen(false);
+        return;
+      }
       event.preventDefault();
       /* 悬停已经打开时，点击保持展开，避免“移上去打开、点一下又关掉” */
       if (item.classList.contains('is-open') && openedByHover) {
@@ -100,6 +105,11 @@
         return;
       }
       setOpen(!item.classList.contains('is-open'));
+    });
+
+    item.addEventListener('focusin', () => {
+      if (!desktopQuery.matches) return;
+      if (!item.classList.contains('is-open')) setOpen(true);
     });
 
     item.addEventListener('mouseenter', () => {

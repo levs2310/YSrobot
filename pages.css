@@ -65,6 +65,52 @@
   letter-spacing: -.005em;
 }
 
+/* ---------- 项目卡与进度 ---------- */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  padding: 22px 24px 24px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.project-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-title {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  font-weight: 520;
+  line-height: 1.45;
+  letter-spacing: .01em;
+}
+
+.proj-steps--page {
+  gap: 10px;
+}
+
+.proj-steps--page li {
+  font-size: 14px;
+}
+
+.proj-steps--page .proj-dot {
+  width: 8px;
+  height: 8px;
+}
+
 /* ---------- 项目列表 ---------- */
 
 .proj-list {
@@ -148,12 +194,21 @@
 /* ---------- 响应式 ---------- */
 
 @media (max-width: 900px) {
-  .kb-grid {
+  .kb-grid,
+  .project-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
+  .project-card {
+    padding: 18px 18px 20px;
+  }
+
+  .proj-steps--page li {
+    font-size: 13.5px;
+  }
+
   .proj-item {
     gap: 10px;
   }
