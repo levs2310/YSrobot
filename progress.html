@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>项目 | 远山六轴机械臂 Lite / L1 / L2</title>
-  <meta name="description" content="远山已有项目与未开项目：桌面级六轴机械臂 L1 / L2 / Lite，以及开源灵巧手、仿生机械人脸、人形机器人、数字人生命、脑机控制。">
+  <meta name="description" content="项目进展：桌面六轴机械臂 L1 / L2、总线舵机机械臂，以及开源灵巧手、仿生机械人脸、人形机器人、数字人生命、脑机控制。">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261223k">
-  <link rel="stylesheet" href="pages.css?v=20261223k">
+  <link rel="stylesheet" href="styles.css?v=20261223l">
+  <link rel="stylesheet" href="pages.css?v=20261223l">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="progress" id="top">
@@ -61,13 +61,13 @@
         </div>
       </div>
       <div class="nav-item" data-dropdown>
-        <a class="nav-link nav-dropdown-toggle" href="showroom/?v=20261223k" aria-expanded="false" aria-haspopup="true" aria-controls="navOpenMenu" data-section="opensource">开源<span class="nav-caret" aria-hidden="true"></span></a>
+        <a class="nav-link nav-dropdown-toggle" href="showroom/?v=20261223l" aria-expanded="false" aria-haspopup="true" aria-controls="navOpenMenu" data-section="opensource">开源<span class="nav-caret" aria-hidden="true"></span></a>
         <div class="nav-dropdown" id="navOpenMenu">
-          <a class="nav-dropdown-link" href="showroom/?v=20261223k"><span>展示</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
-          <a class="nav-dropdown-link" href="knowledge.html?v=20261223k"><span>知识库</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
+          <a class="nav-dropdown-link" href="showroom/?v=20261223l"><span>展示</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
+          <a class="nav-dropdown-link" href="knowledge.html?v=20261223l"><span>知识库</span><span class="nav-dropdown-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <a class="nav-link" href="#contact" data-section="contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog">联系</a>
+      <a class="nav-link" href="contact.html" data-section="contact">联系</a>
     </nav>
 
     <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开菜单">
@@ -85,11 +85,11 @@
     <div class="mobile-group" data-mobile-group>
       <button class="mobile-group-toggle" type="button" aria-expanded="false" aria-controls="mobileOpenMenu" data-section="opensource"><span>开源</span><span class="mobile-group-plus" aria-hidden="true">+</span></button>
       <div class="mobile-subnav" id="mobileOpenMenu" hidden>
-        <a href="showroom/?v=20261223k"><span>展示 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
-        <a href="knowledge.html?v=20261223k"><span>知识库</span><span aria-hidden="true">↗</span></a>
+        <a href="showroom/?v=20261223l"><span>展示 · 3D 展厅</span><span aria-hidden="true">↗</span></a>
+        <a href="knowledge.html?v=20261223l"><span>知识库</span><span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <a href="#contact" data-contact-open aria-haspopup="dialog" aria-controls="contactDialog"><span>联系</span><span aria-hidden="true">↗</span></a>
+    <a href="contact.html"><span>联系</span><span aria-hidden="true">↗</span></a>
   </nav>
   <div class="mobile-meta">
     <span>六轴机械臂</span>
@@ -137,12 +137,79 @@
         </article>
       </div>
 
-      <div class="project-other-grid" aria-label="其他项目">
-        <div class="project-other-item"><span class="proj-dot" role="img" aria-label="未开始"></span><span>开源灵巧手</span></div>
-        <div class="project-other-item"><span class="proj-dot" role="img" aria-label="未开始"></span><span>仿生机械人脸</span></div>
-        <div class="project-other-item"><span class="proj-dot" role="img" aria-label="未开始"></span><span>人形机器人</span></div>
-        <div class="project-other-item"><span class="proj-dot" role="img" aria-label="未开始"></span><span>数字人生命</span></div>
-        <div class="project-other-item"><span class="proj-dot" role="img" aria-label="未开始"></span><span>脑机控制</span></div>
+      <div class="project-grid project-grid--more" aria-label="其他项目">
+        <article class="project-card">
+          <div class="project-card-head">
+            <h2 class="project-title">开源灵巧手</h2>
+          </div>
+          <ul class="proj-steps proj-steps--page">
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>硬件组装</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>单指调试</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>多指协同手势</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>通信与零点标定</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>前端 3D 仿真</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>遥操作或视觉手势映射</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>ACT 抓取训练</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>开源资料整理</span></li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-head">
+            <h2 class="project-title">仿生机械人脸</h2>
+          </div>
+          <ul class="proj-steps proj-steps--page">
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>头部结构组装</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>单自由度调试</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>表情预设</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>语音口型同步</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>摄像头人脸跟随</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>前端表情控制面板</span></li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-head">
+            <h2 class="project-title">人形机器人</h2>
+          </div>
+          <ul class="proj-steps proj-steps--page">
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>本体组装</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>整机通信与零点标定</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>站立平衡与重心标定</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>步态行走</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>遥操作与动作录制回放</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>仿真与工具链接入</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>扩展头部与灵巧手</span></li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-head">
+            <h2 class="project-title">数字人生命</h2>
+          </div>
+          <ul class="proj-steps proj-steps--page">
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>形象建模与绑定</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>语音识别与对话</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>口型与表情同步</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>人设与对话记忆</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>知识库与工具调用</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>与实体机械臂或机器人联动</span></li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-head">
+            <h2 class="project-title">脑机控制</h2>
+          </div>
+          <ul class="proj-steps proj-steps--page">
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>信号采集与波形可视化</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>特征提取与意图分类</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>虚拟机械臂映射演示</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>实体机械臂控制</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>校准与误触过滤</span></li>
+            <li><span class="proj-dot" role="img" aria-label="未开始"></span><span>延迟与稳定性测试</span></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -155,19 +222,6 @@
     <a class="footer-top" href="#top">回到顶部 ↑</a>
   </div>
 </footer>
-
-<dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
-  <button class="contact-dialog-close" type="button" data-contact-close aria-label="关闭联系方式">×</button>
-  <p class="eyebrow">联系</p>
-  <h2 class="contact-dialog-title" id="contactDialogTitle">联系方式</h2>
-  <div class="contact-dialog-list">
-    <div class="contact-dialog-row"><span class="cd-label">微信</span><span class="cd-value">abc618745</span></div>
-    <div class="contact-dialog-row"><span class="cd-label">电话</span><a class="cd-value" href="tel:+8617357827277">173 5782 7277</a></div>
-    <div class="contact-dialog-row"><span class="cd-label">邮箱</span><a class="cd-value" href="mailto:2310705652@qq.com">2310705652@qq.com</a></div>
-  </div>
-  <p class="contact-dialog-note">添加请备注来意</p>
-</dialog>
-
-<script src="script.js?v=20261223k" defer></script>
+<script src="script.js?v=20261223l" defer></script>
 </body>
 </html>

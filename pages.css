@@ -111,28 +111,31 @@
   height: 8px;
 }
 
-.project-other-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin-top: 18px;
+.project-grid--more {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 20px;
 }
 
-.project-other-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-  font-size: 13.5px;
-  line-height: 1.5;
+.project-grid--more .project-card {
+  padding: 18px 20px 20px;
 }
 
-.project-other-item .proj-dot {
-  width: 8px;
-  height: 8px;
+.project-grid--more .project-card-head {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+
+.project-grid--more .project-title {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+}
+
+.project-grid--more .proj-steps--page li {
+  font-size: 13px;
+}
+
+.project-grid--more .proj-steps--page .proj-dot {
+  width: 7px;
+  height: 7px;
 }
 
 /* ---------- 项目列表 ---------- */
@@ -213,6 +216,130 @@
   border-radius: 50%;
   background: var(--accent);
   opacity: .55;
+}
+
+/* ---------- 联系页 ---------- */
+
+.contact-hero {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.contact-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contact-section {
+  padding-top: clamp(32px, 4vw, 46px);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.contact-title {
+  margin-top: 12px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 520;
+  line-height: 1.3;
+  letter-spacing: -.005em;
+}
+
+.contact-title::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin-top: 14px;
+  background: var(--grad);
+}
+
+.contact-rows {
+  max-width: 560px;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-row-label {
+  flex: none;
+  width: 52px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+.contact-row-value {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+a.contact-row-value {
+  color: var(--accent);
+  transition: color .22s ease;
+}
+
+a.contact-row-value:hover {
+  color: var(--accent-dark);
+}
+
+.contact-note {
+  margin-top: 18px;
+  color: var(--accent-dark);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.contact-qr {
+  justify-self: end;
+  width: 100%;
+  max-width: 232px;
+  margin: 0;
+}
+
+.contact-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.contact-qr figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .contact-qr {
+    justify-self: start;
+    max-width: 210px;
+  }
 }
 
 /* ---------- 响应式 ---------- */
