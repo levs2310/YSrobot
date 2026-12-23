@@ -998,7 +998,7 @@ async function boot() {
   const result = await loadLiteRobot((done, total) => {
     els.loadingText.textContent = done >= total
       ? '模型解码完成，正在布置展厅…'
-      : '正在加载 Lite 模型…';
+      : '正在加载 Lite 模型…（约30s）';
   });
 
   robot = result.robot;

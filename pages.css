@@ -111,6 +111,30 @@
   height: 8px;
 }
 
+.project-other-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.project-other-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.project-other-item .proj-dot {
+  width: 8px;
+  height: 8px;
+}
+
 /* ---------- 项目列表 ---------- */
 
 .proj-list {
